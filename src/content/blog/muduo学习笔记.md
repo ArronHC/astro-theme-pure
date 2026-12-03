@@ -41,7 +41,7 @@ cd muduo
 nc 127.0.0.1 2000
 ```
 
-![](https://blogppics.oss-cn-beijing.aliyuncs.com/blogpics/20251219195127423.png)
+![](../../assets/blog/20251219195127423-70f6942b.png)
 可以看到，这是个回显服务器~
 
 ---
@@ -1300,4 +1300,4 @@ bool EventLoop::isInLoopThread() const
 
 ## 整体流程图：
 
-![6c9ad7879c4aad951aaa6a2a7541f2c0.jpg](https://blogppics.oss-cn-beijing.aliyuncs.com/blogpics/20251224222903743.png)
+![6c9ad7879c4aad951aaa6a2a7541f2c0.jpg](../../assets/blog/20251224222903743-5613749f.png)

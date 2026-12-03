@@ -4,7 +4,7 @@ description: Node.js是什么，怎么用？
 tags:
 - 笔记
 publishDate: 2025-09-22 17:49:51
-heroImage: { src: 'https://tse1.mm.bing.net/th/id/OIP.aqk7aOsCh5urrV00hAbbEQHaEc?rs=1&pid=ImgDetMain&o=7&rm=3', inferSize: true }
+heroImage: { src: '../../assets/blog/OIP-b0fd85d8.webp' }
 comment: true
 ---
 ## Node. js 是什么

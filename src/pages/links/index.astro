@@ -6,15 +6,15 @@ import { Collapse, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import FriendList from '@/components/links/FriendList.astro'
 
+const { friends } = links
+const hasSpecialLinks = (friends[2]?.link_list?.length ?? 0) > 0
 const headings = [
   { depth: 2, slug: 'common-links', text: 'Common Links' },
-  { depth: 2, slug: 'special-links', text: 'Special Links' },
+  ...(hasSpecialLinks ? [{ depth: 2, slug: 'special-links', text: 'Special Links' }] : []),
   { depth: 2, slug: 'apply-links', text: 'Apply Links' }
 ]
-
-const { friends } = links
 const linksConf = config.integ.links
-const linkEditPage = 'https://github.com/cworld1/astro-theme-pure/blob/main/public/links.json'
+const linkEditPage = 'https://github.com/ArronHC/astro-theme-pure/blob/main/public/links.json'
 ---
 
 <PageLayout title='Links' {headings} comment>
@@ -27,8 +27,14 @@ const linkEditPage = 'https://github.com/cworld1/astro-theme-pure/blob/main/publ
   <Collapse title='Link History Book'>
     <Timeline events={linksConf.logbook} />
   </Collapse>
-  <h2 id='special-links'>Special Links</h2>
-  <FriendList list={friends[2]} />
+  {
+    hasSpecialLinks && (
+      <>
+        <h2 id='special-links'>Special Links</h2>
+        <FriendList list={friends[2]} />
+      </>
+    )
+  }
 
   <!-- apply-links -->
   <h2 id='apply-links'>Apply Links</h2>

@@ -26,26 +26,7 @@
     {
       "id_name": "special-links",
       "desc": "Other special links",
-      "link_list": [
-        {
-          "name": "ArronHC Emby",
-          "intro": "个人自建 Emby 媒体库",
-          "link": "https://emby.arronhc.cyou/web/index.html#!/home",
-          "avatar": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Emby-logo.png/1200px-Emby-logo.png"
-        },
-        {
-          "name": "ArronHC AList",
-          "intro": "个人 AList 网盘入口",
-          "link": "https://alist.arronhc.cyou/",
-          "avatar": "https://alist.nn.ci/logo.svg"
-        },
-        {
-          "name": "ArronHC Sublink",
-          "intro": "订阅转换 Sublink 服务",
-          "link": "https://sublink.arronhc.cyou/",
-          "avatar": "https://sublink.arronhc.cyou/favicon.ico"
-        }
-      ]
+      "link_list": []
     }
   ]
 }

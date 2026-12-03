@@ -14,7 +14,10 @@ import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 
 // Get dynamic import of images as a map collection
 const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/content/blog/**/*.{jpeg,jpg,png,gif,avif.webp}' // add more image formats if needed
+  [
+    '/src/content/blog/**/*.{jpeg,jpg,png,gif,avif,webp,svg}',
+    '/src/assets/blog/**/*.{jpeg,jpg,png,gif,avif,webp,svg}'
+  ]
 )
 
 const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
@@ -29,7 +32,9 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
         if (node.url.startsWith('/images')) {
           node.url = `${site}${node.url.replace('/', '')}`
         } else {
-          const imagePathPrefix = `/src/content/blog/${post.id}/${node.url.replace('./', '')}`
+          const imagePathPrefix = node.url.startsWith('../../assets/blog/')
+            ? `/src/assets/blog/${node.url.replace('../../assets/blog/', '')}`
+            : `/src/content/blog/${post.id}/${node.url.replace('./', '')}`
           const promise = imagesGlob[imagePathPrefix]?.().then(async (res) => {
             const imagePath = res?.default
             if (imagePath) {

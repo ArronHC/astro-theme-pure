@@ -1,0 +1,66 @@
+---
+import { cn } from 'astro-pure/utils'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<giscus-comment class={cn('block', className)}>
+  <div id='giscus-container' class='not-prose min-h-[120px]'></div>
+</giscus-comment>
+
+<script>
+  class GiscusComment extends HTMLElement {
+    private observer?: MutationObserver
+
+    connectedCallback() {
+      const container = this.querySelector('#giscus-container')
+      if (!container || container.querySelector('script, iframe.giscus-frame')) return
+
+      const getTheme = () =>
+        document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+
+      const script = document.createElement('script')
+      script.src = 'https://giscus.app/client.js'
+      script.async = true
+      script.crossOrigin = 'anonymous'
+      script.setAttribute('data-repo', 'ArronHC/astro-theme-pure')
+      script.setAttribute('data-repo-id', 'R_kgDOPz28ug')
+      script.setAttribute('data-category', 'Announcements')
+      script.setAttribute('data-category-id', 'DIC_kwDOPz28us4DMimi')
+      script.setAttribute('data-mapping', 'pathname')
+      script.setAttribute('data-strict', '0')
+      script.setAttribute('data-reactions-enabled', '1')
+      script.setAttribute('data-emit-metadata', '0')
+      script.setAttribute('data-input-position', 'top')
+      script.setAttribute('data-theme', getTheme())
+      script.setAttribute('data-lang', 'zh-CN')
+      script.setAttribute('data-loading', 'lazy')
+      container.appendChild(script)
+
+      this.observer = new MutationObserver(() => {
+        const iframe = container.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+        if (!iframe?.contentWindow) return
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getTheme() } } },
+          'https://giscus.app'
+        )
+      })
+      this.observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      })
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect()
+    }
+  }
+
+  if (!customElements.get('giscus-comment')) {
+    customElements.define('giscus-comment', GiscusComment)
+  }
+</script>

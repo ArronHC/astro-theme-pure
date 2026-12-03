@@ -5,7 +5,7 @@ tags:
   - 笔记
   - Markdown
 publishDate: 2025-09-02 18:11:51
-heroImage: { src: 'https://mermaid.nodejs.cn/hero-chart-dark.svg', inferSize: true }
+heroImage: { src: '../../assets/blog/hero-chart-dark-e9ee780b.png' }
 comment: true
 ---
 ## 介绍：
